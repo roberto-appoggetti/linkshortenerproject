@@ -39,6 +39,8 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-preview: var(--preview);
+  --color-preview-pattern: var(--preview-pattern);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -115,6 +117,24 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+}
+
+.landing {
+  color-scheme: light;
+  --background: #faf9f6;
+  --foreground: #211a35;
+  --card: #fff;
+  --card-foreground: var(--foreground);
+  --primary: #5736cd;
+  --primary-foreground: #fff;
+  --secondary: #ede8ff;
+  --secondary-foreground: #4426a6;
+  --muted: #f2eff6;
+  --muted-foreground: #625a73;
+  --border: #e2dce9;
+  --ring: #5736cd;
+  --preview: #eae4ff;
+  --preview-pattern: #bdb0e3;
 }
 
 @layer base {
