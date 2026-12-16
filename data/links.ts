@@ -1,8 +1,13 @@
 import 'server-only';
 import { randomBytes } from 'node:crypto';
-import { and, desc, eq } from 'drizzle-orm';
+import { and, desc, eq, sql } from 'drizzle-orm';
 import { db } from '@/db';
-import { linksTable, type Link } from '@/db/schema';
+import {
+  linkClicksTable,
+  linksTable,
+  type Link,
+  type NewLinkClick,
+} from '@/db/schema';
 
 const CODE_ALPHABET =
   'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
@@ -30,6 +35,29 @@ function isUniqueViolation(error: unknown): boolean {
     current = (current as { cause?: unknown }).cause;
   }
   return false;
+}
+
+export async function getLinkByShortCode(shortCode: string) {
+  const [link] = await db
+    .select({ id: linksTable.id, originalUrl: linksTable.originalUrl })
+    .from(linksTable)
+    .where(eq(linksTable.shortCode, shortCode))
+    .limit(1);
+
+  return link ?? null;
+}
+
+export async function recordLinkClick(
+  linkId: number,
+  click: Pick<NewLinkClick, 'referrer' | 'userAgent' | 'country'>,
+): Promise<void> {
+  await db.batch([
+    db
+      .update(linksTable)
+      .set({ clickCount: sql`${linksTable.clickCount} + 1` })
+      .where(eq(linksTable.id, linkId)),
+    db.insert(linkClicksTable).values({ linkId, ...click }),
+  ]);
 }
 
 export async function getLinksByUserId(userId: string): Promise<Link[]> {
