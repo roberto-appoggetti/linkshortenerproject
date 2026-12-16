@@ -5,6 +5,7 @@ import { Suspense } from 'react'
 import { ModeToggle } from '@/components/mode-toggle'
 import { ThemeProvider } from '@/components/theme-provider'
 import { Button } from '@/components/ui/button'
+import { Toaster } from '@/components/ui/toast'
 import './globals.css'
 
 const geistSans = Geist({
@@ -54,6 +55,7 @@ export default function RootLayout({
               </div>
             </header>
             {children}
+            <Toaster />
           </ThemeProvider>
         </ClerkProvider>
       </body>
